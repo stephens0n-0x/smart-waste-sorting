@@ -1,6 +1,6 @@
 # ♻️ Smart Waste-Sorting Assistant
 
-Deep Learning (FMISB21502) final project, Vilnius Tech. A web app that takes a photo of a waste item and recommends
+Deep Learning (FMISB21502) final project, Vilnius Tech · Sabuhi Aghayev, group DIPfu-24/2. A web app that takes a photo of a waste item and recommends
 the right bin (7 classes + "not a waste item"), says when it is **unsure**, and runs on a laptop CPU with an
 int8-quantized ONNX model.
 
@@ -16,7 +16,7 @@ int8-quantized ONNX model.
 photos from classmates** accuracy drops to 0.57 (frozen CLIP: 0.60), because of different class definitions and a
 floor-texture shortcut; see the report. The int8 ONNX model is 91 MB and 1.5× faster than fp32, for −0.001 macro-F1.
 
-Report: [`docs/REPORT.md`](docs/REPORT.md) · Model card: [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) ·
+Report: [`docs/REPORT.pdf`](docs/REPORT.pdf) ([markdown](docs/REPORT.md)) · Contribution log: [`CONTRIBUTION_LOG.md`](CONTRIBUTION_LOG.md) · Model card: [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md) ·
 Work log: [`docs/WORKLOG.md`](docs/WORKLOG.md) · Experiment log: [`outputs/experiments.csv`](outputs/experiments.csv) ·
 All tables: `python tools/results_to_markdown.py outputs` → `docs/RESULTS.md` ·
 Kaggle notebook: `sabuhi0x/smart-waste-sorting-pipeline` (Version 4)
