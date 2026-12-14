@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Waste-Sorting Assistant</title>
+<meta name="description" content="Photograph one waste item and get the right Lithuanian bin. Runs entirely in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="#try">Smart Waste-Sorting Assistant</a>
+    <nav aria-label="Sections">
+      <a href="#try">Try it</a>
+      <a href="#how">How it works</a>
+      <a href="#results">Results</a>
+      <a href="#limits">Limits</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section id="try" class="wrap hero">
+    <div class="intro">
+      <h1>Which bin does it go in?</h1>
+      <p class="lede">Take or upload a photo of one waste item. The model suggests a bin, and says so when it isn’t sure.
+        Everything runs in your browser; the photo never leaves your device.</p>
+    </div>
+
+    <div class="tool">
+      <div class="input-col">
+        <label id="drop" class="drop" for="file" tabindex="0">
+          <input id="file" type="file" accept="image/*" capture="environment" hidden>
+          <img id="preview" alt="" hidden>
+          <span id="drop-text" class="drop-text">
+            <strong>Choose a photo</strong> or drop it here
+            <span class="hint">You can also paste an image. On a phone this opens the camera.</span>
+          </span>
+        </label>
+        <div class="controls">
+          <label for="model" class="field-label">Model</label>
+          <select id="model" disabled><option>Loading models…</option></select>
+        </div>
+        <p id="status" class="status" role="status">Loading the models…</p>
+        <div id="loader" class="loader" hidden>
+          <p>The model files were not found next to this page. Load them from the project’s <code>models</code> folder
+            (<code>deploy_config.json</code> and the <code>.onnx</code> files):</p>
+          <input id="model-files" type="file" multiple accept=".json,.onnx">
+        </div>
+      </div>
+
+      <div id="answer" class="answer" data-state="empty" aria-live="polite">
+        <div class="bin-band" id="bin-band">
+          <p class="bin-name" id="bin-name">Your answer appears here</p>
+          <p class="bin-tip" id="bin-tip">Use a close, well-lit photo of a single item on a plain background.</p>
+        </div>
+        <div class="scores" id="scores" hidden>
+          <h2 class="scores-title">Top three guesses</h2>
+          <ol id="top3" class="top3"></ol>
+          <p class="meta" id="meta"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="band">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Prepare the photo</h3><p>The shorter side is scaled to 256 pixels and the centre square is cut out, then resized to what the model expects.</p></li>
+        <li><h3>Run the network</h3><p>A CLIP ViT-B/32 image encoder, fine-tuned on about 5,500 photos and compressed to 8-bit integers (91 MB), scores eight classes.</p></li>
+        <li><h3>Check the confidence</h3><p>If the best class scores below the threshold chosen on validation data (95 % for the final model), the page says it isn’t sure instead of guessing.</p></li>
+        <li><h3>Suggest a bin</h3><p>The class is mapped to the usual Lithuanian container. Batteries always go to a special collection box.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="results" class="wrap">
+    <h2>Results</h2>
+    <p class="section-lede">Test set: 1,037 public photos never used for training or tuning; mean over three training seeds.
+      Classmates’ photos: 486 real photos taken for this course, from a different source than the training data.</p>
+    <div class="table-scroll">
+      <table class="results">
+        <thead><tr><th scope="col">Model</th><th scope="col">Size</th><th scope="col">Test accuracy</th><th scope="col">Test macro-F1</th><th scope="col">Classmates’ photos, accuracy</th></tr></thead>
+        <tbody id="results-body">
+          <tr><td>Small CNN trained from scratch</td><td>4.5 MB</td><td>0.805</td><td>0.806</td><td data-ext="cnn">0.311</td></tr>
+          <tr><td>CLIP, frozen features</td><td>91 MB</td><td>0.952</td><td>0.951</td><td data-ext="frozen">0.638</td></tr>
+          <tr class="final"><td>CLIP, fine-tuned (default)</td><td>91 MB</td><td>0.966</td><td>0.963</td><td data-ext="final">0.564</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">At the 95 % threshold the final model answers 90 % of test photos, and 99.4 % of those answers are right. On classmates’ photos it answers 44 %, with 78 % right. Real photos are harder: their floors look like cardboard to the model, and their “mixed waste” includes clothes the model never saw. The deployed files are evaluated here; the test columns are means over three training seeds.</p>
+  </section>
+
+  <section id="limits" class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Limits</h2>
+        <ul class="plain">
+          <li>Trained on public photos of single items on clean backgrounds. On real photos taken by classmates accuracy drops to about 60 %, and a wooden floor is often mistaken for cardboard.</li>
+          <li>Clear plastic, glass and shiny metal are the most common mix-ups.</li>
+          <li>“Electronics” means batteries only; headphones, cables and clothes were not in the training data.</li>
+          <li>Container colours follow the common Lithuanian scheme. Your municipality’s rules come first.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>About</h2>
+        <p>Final project for Deep Learning (FMISB21502) at Vilnius Tech, December 2026, by [your name].
+          Code, report and model card are in the project repository. Built with help from an AI coding assistant, as
+          disclosed in the repository.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Student project. It can be wrong, so always follow your local sorting rules.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
