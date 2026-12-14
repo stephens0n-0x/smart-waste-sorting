@@ -1,0 +1,9 @@
+# full pipeline (GPU recommended); versions used on Kaggle are recorded in outputs/results.json
+-r requirements.txt
+torch>=2.2
+transformers>=4.40
+scikit-learn>=1.3
+scipy>=1.10
+matplotlib>=3.7
+onnx>=1.15
+kaggle
