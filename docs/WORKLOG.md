@@ -22,7 +22,7 @@ so the work is transparent for grading.
 | 4 Dec, 00:34 | Version 1 finished in 43 min. Test macro-F1: CNN 0.769 ± 0.015, CLIP frozen 0.953 ± 0.001, CLIP fine-tuned 0.974 ± 0.003 | — |
 | 4 Dec, 00:40 | Reviewed Grad-CAM figures: maps from the last ViT block sat on image borders/background for almost all images (even correct ones), so the "background shortcut" error rule was not trustworthy | AI |
 | 4 Dec, 00:50 | Side experiment (notebook `clip-cam-method-check`, CPU): 5 heat-map methods on 8 images with pretrained CLIP. Grad-CAM on tokens entering block 10 followed the object most often → chosen. Also added CNN Grad-CAM for comparison and a finer threshold grid (top threshold 0.95 was at the edge of the grid) | AI |
-| 4 Dec, 01:00 | **Version 2** Save & Run All (all numbers in the report come from Version 2) | AI |
+| 4 Dec, 01:00 | **Version 2** Save & Run All (later superseded by Version 4, see below) | AI |
 | 4 Dec, 02:00 | Version 2 finished (41 min). Training/test numbers identical to Version 1 (same seeds) → reproducible. Block-10 Grad-CAM centre share 0.29 vs 0.17 for block 12 (CNN 0.41). Threshold 0.95 confirmed with the finer grid. int8 latency differed between runs (43.6 ms in v1, 75.4 ms in v2) → shared-CPU noise, to re-measure on my laptop | — |
 | 4 Dec, 02:10 | Read all figures (Grad-CAM, method comparison) and wrote report, model card, README with the Version 2 numbers; built the presentation | AI |
 | 4 Dec, 01:40 | Classmates' photos (shared course folder, 490 files) uploaded by me as a private Kaggle dataset; OneDrive had turned ':' into '&#x3a;' in one folder name, which Kaggle rejects, so I renamed it to "7. Municipal waste" | me |
@@ -30,8 +30,8 @@ so the work is transparent for grading.
 | 4 Dec, 02:20 | Built the static website (`web/`, ONNX Runtime Web). A headless-browser test showed the int8 CLIP models fail in the browser (no `ConvInteger` kernel), so quantization was limited to MatMul/Gemm layers | AI |
 | 4 Dec, 02:30 | **Version 4** (final run): 49 min. Version 3 (same but browser-incompatible int8) was cancelled. The CLIP near-duplicate grouping changed slightly between runs (869 vs 852 grouped images), so the split and the numbers differ a little from Version 2; all reported numbers are from Version 4 | AI |
 | 4 Dec, 03:50 | Key finding: on the classmates' photos accuracy drops to 0.57 (frozen CLIP 0.60). Causes read from the error gallery: class-definition mismatch (textiles, non-battery electronics) and a wooden-floor → paper shortcut. Grad-CAM block-10 vs block-12 comparison was not stable between runs, reported as such | AI |
-| ⟨date⟩ | Reviewed label-check grid (⟨n⟩ labels changed), Grad-CAM figures and error grid by eye | me |
-| ⟨date⟩ | Pushed to GitHub; ran the README from a fresh clone; recorded demo video | me |
+| 14 Dec | Published the repository on GitHub (stephens0n-0x/smart-waste-sorting); classmates' photos excluded | AI (in my browser, with my permission) |
+| 14 Dec | Report shortened to 4 pages and exported to PDF; contribution log filled in; presentation exported to .odp | AI |
 
 ## Design decisions (and why)
 1. **Group-aware split instead of split by collector.** Public data has no collector/session, so CLIP near-duplicate
@@ -48,6 +48,7 @@ so the work is transparent for grading.
    dynamic int8 quantization.
 
 ## What I verified myself
-- ⟨e.g. ran the app from a fresh clone following the README⟩
-- ⟨looked at all wrong test predictions and corrected the automatic cause labels where needed⟩
-- ⟨checked the 50-image label grid⟩
+- [ ] ran the app from a fresh clone following the README
+- [ ] looked at the wrong test predictions and the automatic cause labels
+- [ ] checked the 50-image label grid
+- [ ] recorded the backup demo video
